@@ -1,0 +1,11 @@
+name = "pantry-agent-mcp"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+# 02:00 UTC = 23:00 in Buenos Aires: deduct the day's diet from stock.
+[triggers]
+crons = ["0 2 * * *"]
+
+# Secrets (set with `npx wrangler secret put <NAME>`, never committed):
+#   SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, MCP_TOKEN
